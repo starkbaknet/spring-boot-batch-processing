@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: batch-processing
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/batch_processing
+    username: batch_user
+    password: batch_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:your-email@example.com}
+    password: ${MAIL_PASSWORD:your-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+logging:
+  level:
+    com.example.batch: DEBUG
+    org.springframework.batch: INFO
+    org.springframework.mail: DEBUG
